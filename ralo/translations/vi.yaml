@@ -1,57 +1,63 @@
 configuration:
   github_token:
-    name: "Token GitHub (chỉ đọc kho Ralo)"
-    description: "Bắt buộc lần đầu: token Fine-grained, chỉ chọn kho TriTue2011/Ralo, quyền Contents: Read-only. Hết hạn thì add-on vẫn chạy bản đã lưu."
-  app_version:
-    name: "Phiên bản cần tải"
-    description: "Để trống = đúng bản của add-on; «latest» = bản phát hành mới nhất; hoặc thẻ như v0.2.2."
+    name: "Token GitHub (bắt buộc)"
+    description: "Dùng để tải Ralo lần đầu và khi cập nhật. Tạo token loại Fine-grained, chỉ chọn kho TriTue2011/Ralo, quyền Contents: Read-only. Token hết hạn thì Ralo vẫn chạy bản đã tải, chỉ không cập nhật được."
   app_user:
-    name: "Tên đăng nhập app"
-    description: "Mặc định admin."
+    name: "Tên đăng nhập giao diện"
+    description: "Tên dùng để đăng nhập trang Ralo khi mở ngoài Home Assistant. Mặc định: admin."
   app_password:
-    name: "Mật khẩu app"
-    description: "Để trống: tự sinh, in một lần trong Nhật ký và lưu ở /data/state/THONG-TIN-DANG-NHAP.txt."
-  app_password_hash:
-    name: "Mật khẩu app (dạng băm)"
-    description: "Băm PBKDF2-SHA256; điền thì bỏ qua mật khẩu thường."
+    name: "Mật khẩu giao diện"
+    description: "Để trống thì Ralo tự tạo mật khẩu, in một lần trong tab Nhật ký và lưu ở /data/state/THONG-TIN-DANG-NHAP.txt. Mở Ralo từ thanh bên Home Assistant thì không cần nhập."
   ui:
     name: "Bật giao diện web"
-    description: "Tắt = chỉ API cho tích hợp Home Assistant (không có tab giao diện)."
-  udp_port:
-    name: "Cổng UDP cuộc gọi"
-    description: "0 = tự chọn."
-  session_hours:
-    name: "Thời hạn phiên đăng nhập (giờ)"
-  login_max_fails:
-    name: "Số lần nhập sai tối đa"
-    description: "Quá số này thì tạm khoá đăng nhập."
-  cookie_secure:
-    name: "Cookie chỉ qua HTTPS"
-    description: "Bật khi mở qua reverse proxy HTTPS."
+    description: "Bật: có tab Ralo ở thanh bên để nhắn tin, gọi điện. Tắt: chỉ chạy nền cho tích hợp Home Assistant. Mặc định: bật."
   app_pin:
-    name: "Mã PIN riêng tư"
-    description: "Khoá các mục riêng tư trong giao diện."
-  app_pin_hash:
-    name: "Mã PIN (dạng băm)"
-  app_pin_minutes:
-    name: "Thời gian mở khoá PIN (phút)"
-  webhook_url:
-    name: "Webhook ban đầu"
-    description: "Chỉ dùng khi chưa có cấu hình; dùng tích hợp Zalo Call thì để trống."
-  ws_enabled:
-    name: "Nhận tin qua WebSocket"
-    description: "Tắt = chỉ long-poll."
-  ws_ping_seconds:
-    name: "Chu kỳ ping WebSocket (giây)"
-  computer_name:
-    name: "Tên máy hiện trên Zalo"
+    name: "Mã PIN khoá mục riêng tư"
+    description: "Để trống = không khoá. Đặt mã thì các hội thoại đánh dấu riêng tư phải nhập PIN mới xem được."
   save_photos:
-    name: "Lưu ảnh đến xuống đĩa"
-    description: "Tắt = xem thẳng từ Zalo, không lưu."
+    name: "Lưu ảnh nhận được vào máy"
+    description: "Bật: ảnh vẫn xem được khi Zalo xoá ảnh cũ trên máy chủ, nhưng tốn dung lượng đĩa. Tắt: xem thẳng từ Zalo. Mặc định: tắt."
+  ws_ping_seconds:
+    name: "Chu kỳ kiểm tra kết nối Zalo (giây)"
+    description: "Ralo gửi gói kiểm tra theo chu kỳ này; mất 2,5 chu kỳ không có phản hồi thì coi như rớt mạng và nối lại. Số nhỏ phát hiện rớt nhanh hơn (5 giây ⇒ khoảng 13 giây), tốn thêm chút lưu lượng. Từ 5 đến 3600, mặc định 30."
+  app_version:
+    name: "[Nâng cao] Phiên bản Ralo cần tải"
+    description: "Để trống = đúng bản đi kèm add-on (khuyên dùng). «latest» = bản phát hành mới nhất; hoặc thẻ cụ thể như v0.2.9."
+  app_password_hash:
+    name: "[Nâng cao] Mật khẩu giao diện dạng băm"
+    description: "Băm PBKDF2-SHA256 thay cho mật khẩu thường; điền thì ô mật khẩu thường bị bỏ qua."
+  app_pin_hash:
+    name: "[Nâng cao] Mã PIN dạng băm"
+    description: "Băm thay cho mã PIN thường; điền thì ô PIN thường bị bỏ qua."
+  app_pin_minutes:
+    name: "[Nâng cao] Thời gian mở khoá PIN (phút)"
+    description: "Nhập PIN một lần thì mở được trong bấy nhiêu phút. Mặc định: 10."
+  session_hours:
+    name: "[Nâng cao] Thời hạn đăng nhập giao diện (giờ)"
+    description: "Hết hạn phải đăng nhập lại trang Ralo. Mặc định: 8."
+  login_max_fails:
+    name: "[Nâng cao] Số lần nhập sai mật khẩu tối đa"
+    description: "Quá số này thì tạm khoá đăng nhập để chống dò mật khẩu. Mặc định: 5."
+  cookie_secure:
+    name: "[Nâng cao] Cookie chỉ qua HTTPS"
+    description: "Chỉ bật khi mở Ralo qua tên miền HTTPS (reverse proxy). Mặc định: tắt."
+  webhook_url:
+    name: "[Nâng cao] Webhook ban đầu"
+    description: "Dùng tích hợp Ralo trong Home Assistant thì để trống — tích hợp tự cài webhook."
+  ws_enabled:
+    name: "[Nâng cao] Nhận tin qua WebSocket"
+    description: "Tắt chỉ để chẩn đoán lỗi: khi đó nhận tin bằng long-poll, chậm hơn. Mặc định: bật."
+  computer_name:
+    name: "[Nâng cao] Tên máy hiện trong Zalo"
+    description: "Tên hiện ở mục thiết bị đăng nhập trên điện thoại. Để trống = tên mặc định."
+  udp_port:
+    name: "[Nâng cao] Cổng UDP cho cuộc gọi"
+    description: "0 = tự chọn (khuyên dùng). Chỉ đặt khi router cần mở cổng cố định."
   p2p:
-    name: "Cuộc gọi P2P"
-    description: "auto / 1 bật / 0 tắt."
+    name: "[Nâng cao] Gọi trực tiếp (P2P)"
+    description: "auto = tự quyết (mặc định); 1 = luôn thử; 0 = tắt, chỉ qua máy chủ Zalo."
   p2p_hosts:
-    name: "Địa chỉ P2P bổ sung"
+    name: "[Nâng cao] Địa chỉ P2P bổ sung"
+    description: "Địa chỉ IP/tên máy công khai để điện thoại gọi thẳng tới; để trống nếu không rõ."
 network:
   8080/tcp: "Cổng web/API (LAN)"

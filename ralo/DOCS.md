@@ -42,6 +42,8 @@
 
 Hai tuỳ chọn đầu dành cho trình nạp kho riêng (`github_token`, `app_version`), các tuỳ chọn còn lại ánh xạ sang biến môi trường `ZALO_PC_*` của `zalo-rs`:
 
+Trang Cấu hình chỉ hiện sẵn 7 ô hay dùng: `github_token`, `app_user`, `app_password`, `ui`, `app_pin`, `save_photos`, `ws_ping_seconds`. Các ô còn lại là **nâng cao**, bị ẩn; bật «Hiện tuỳ chọn cấu hình chưa dùng» (Show unused optional configuration options) để thấy. Bỏ trống ô nâng cao = dùng mặc định ghi trong bảng. Giá trị đã đặt từ trước vẫn giữ nguyên.
+
 | Tuỳ chọn (`config.yaml`) | Biến môi trường / Vai trò | Mặc định | Mô tả |
 | --- | --- | --- | --- |
 | `github_token` | *(loader tải mã kho riêng)* | `""` (**bắt buộc**, 20–255 ký tự) | Token GitHub chỉ đọc kho riêng `TriTue2011/Ralo`. Bắt buộc ở lần chạy đầu để tải bản chạy về `/data`; sau đó token hết hạn vẫn chạy bản đã lưu, chỉ không cập nhật được. |

@@ -28,50 +28,38 @@ ports_description:
   "8080/tcp": "Cổng HTTP API và giao diện web Zalo Rust (có đăng nhập). Chỉ để trong mạng LAN."
 map:
   - data:rw
+# Chỉ các ô hay dùng hiện sẵn. Ô nâng cao vẫn dùng được: bật «Hiện tuỳ chọn chưa dùng» ở trang Cấu hình.
+# Bỏ trống ô nâng cao = giá trị mặc định trong mã (ghi trong mô tả từng ô).
 options:
   github_token: ""
-  app_version: ""
   app_user: "admin"
   app_password: ""
-  app_password_hash: ""
   ui: true
-  udp_port: 0
-  session_hours: 8
-  login_max_fails: 5
-  cookie_secure: false
   app_pin: ""
-  app_pin_hash: ""
-  app_pin_minutes: 10
-  webhook_url: ""
-  ws_enabled: true
-  ws_ping_seconds: 30
-  computer_name: ""
   save_photos: false
-  p2p: "auto"
-  p2p_hosts: ""
+  ws_ping_seconds: 30
 schema:
-  # TOKEN GITHUB chỉ đọc kho zalo-rs (bắt buộc, tối thiểu 20 ký tự; để trống thì Supervisor KHÔNG cho khởi động).
-  # Lần chạy đầu add-on dùng token để tải từ kho riêng (image loader công khai nhưng KHÔNG chứa mã).
+  # TOKEN GITHUB chỉ đọc kho Ralo (bắt buộc, tối thiểu 20 ký tự; để trống thì Supervisor KHÔNG cho khởi động).
+  # Lần chạy đầu add-on dùng token để tải nhị phân (image loader công khai nhưng KHÔNG chứa mã).
   # Sau lần đầu, token hết hạn thì add-on VẪN CHẠY bằng bản đã lưu, chỉ không cập nhật được.
   github_token: "password(20,255)"
-  # Thẻ phiên bản mã cần tải (vd v0.1.0). Để trống = đúng bản đóng gói theo add-on; «latest» = bản phát hành mới nhất.
-  app_version: "str?"
-  # Bỏ trống cả hai cũng được: add-on tự sinh mật khẩu, giữ ở THONG-TIN-DANG-NHAP.txt và in ra Nhật ký mỗi lần khởi động.
   app_user: str?
   app_password: password?
-  app_password_hash: password?
   ui: bool
-  udp_port: int(0,65535)?
-  session_hours: float(0.1,8760)?
-  login_max_fails: int(1,100)?
-  cookie_secure: bool
   app_pin: password?
+  save_photos: bool
+  ws_ping_seconds: int(5,3600)?
+  # --- Nâng cao (ẩn mặc định) ---
+  app_version: "str?"
+  app_password_hash: password?
   app_pin_hash: password?
   app_pin_minutes: float(1,1440)?
+  session_hours: float(0.1,8760)?
+  login_max_fails: int(1,100)?
+  cookie_secure: bool?
   webhook_url: str?
-  ws_enabled: bool
-  ws_ping_seconds: int(5,3600)?
+  ws_enabled: bool?
   computer_name: str?
-  save_photos: bool
-  p2p: list(auto|1|0)
+  udp_port: int(0,65535)?
+  p2p: list(auto|1|0)?
   p2p_hosts: str?

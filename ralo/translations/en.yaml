@@ -1,57 +1,63 @@
 configuration:
   github_token:
-    name: "GitHub token (read-only, Ralo repo)"
-    description: "Required on first start: fine-grained token limited to TriTue2011/Ralo with Contents: Read-only. If it expires the add-on keeps running the saved build."
-  app_version:
-    name: "Version to download"
-    description: "Empty = the add-on's own version; «latest» = newest release; or a tag such as v0.2.2."
+    name: "GitHub token (required)"
+    description: "Used to download Ralo the first time and on updates. Fine-grained token, only repository TriTue2011/Ralo, Contents: Read-only. If it expires Ralo keeps running the downloaded version."
   app_user:
-    name: "Tên đăng nhập app"
-    description: "Mặc định admin."
+    name: "Web UI username"
+    description: "Used when opening Ralo outside Home Assistant. Default: admin."
   app_password:
-    name: "Mật khẩu app"
-    description: "Để trống: tự sinh, in một lần trong Nhật ký và lưu ở /data/state/THONG-TIN-DANG-NHAP.txt."
-  app_password_hash:
-    name: "Mật khẩu app (dạng băm)"
-    description: "Băm PBKDF2-SHA256; điền thì bỏ qua mật khẩu thường."
+    name: "Web UI password"
+    description: "Empty = generated once, printed in the Log tab and saved to /data/state/THONG-TIN-DANG-NHAP.txt. Not needed from the Home Assistant sidebar."
   ui:
-    name: "Bật giao diện web"
-    description: "Tắt = chỉ API cho tích hợp Home Assistant (không có tab giao diện)."
-  udp_port:
-    name: "Cổng UDP cuộc gọi"
-    description: "0 = tự chọn."
-  session_hours:
-    name: "Thời hạn phiên đăng nhập (giờ)"
-  login_max_fails:
-    name: "Số lần nhập sai tối đa"
-    description: "Quá số này thì tạm khoá đăng nhập."
-  cookie_secure:
-    name: "Cookie chỉ qua HTTPS"
-    description: "Bật khi mở qua reverse proxy HTTPS."
+    name: "Enable web UI"
+    description: "On: Ralo sidebar tab for chat and calls. Off: background only, for the Home Assistant integration. Default: on."
   app_pin:
-    name: "Mã PIN riêng tư"
-    description: "Khoá các mục riêng tư trong giao diện."
-  app_pin_hash:
-    name: "Mã PIN (dạng băm)"
-  app_pin_minutes:
-    name: "Thời gian mở khoá PIN (phút)"
-  webhook_url:
-    name: "Webhook ban đầu"
-    description: "Chỉ dùng khi chưa có cấu hình; dùng tích hợp Zalo Call thì để trống."
-  ws_enabled:
-    name: "Nhận tin qua WebSocket"
-    description: "Tắt = chỉ long-poll."
-  ws_ping_seconds:
-    name: "Chu kỳ ping WebSocket (giây)"
-  computer_name:
-    name: "Tên máy hiện trên Zalo"
+    name: "PIN for private chats"
+    description: "Empty = no lock. When set, chats marked private need the PIN."
   save_photos:
-    name: "Lưu ảnh đến xuống đĩa"
-    description: "Tắt = xem thẳng từ Zalo, không lưu."
+    name: "Save received photos to disk"
+    description: "On: photos stay viewable after Zalo drops old images, uses disk space. Off: view directly from Zalo. Default: off."
+  ws_ping_seconds:
+    name: "Zalo connection check interval (seconds)"
+    description: "No reply for 2.5 intervals = connection lost, Ralo reconnects. Lower detects drops faster (5 s ⇒ about 13 s). 5–3600, default 30."
+  app_version:
+    name: "[Advanced] Ralo version to download"
+    description: "Empty = the version bundled with the add-on (recommended). «latest» = newest release, or a tag such as v0.2.9."
+  app_password_hash:
+    name: "[Advanced] Web UI password hash"
+    description: "PBKDF2-SHA256 hash; overrides the plain password."
+  app_pin_hash:
+    name: "[Advanced] PIN hash"
+    description: "Overrides the plain PIN."
+  app_pin_minutes:
+    name: "[Advanced] PIN unlock time (minutes)"
+    description: "Default: 10."
+  session_hours:
+    name: "[Advanced] Web UI session length (hours)"
+    description: "Default: 8."
+  login_max_fails:
+    name: "[Advanced] Max failed logins"
+    description: "Temporarily locks login after this many failures. Default: 5."
+  cookie_secure:
+    name: "[Advanced] HTTPS-only cookie"
+    description: "Enable only behind an HTTPS reverse proxy. Default: off."
+  webhook_url:
+    name: "[Advanced] Initial webhook"
+    description: "Leave empty when using the Ralo integration — it sets the webhook itself."
+  ws_enabled:
+    name: "[Advanced] Receive via WebSocket"
+    description: "Turn off only for troubleshooting (falls back to slower long-poll). Default: on."
+  computer_name:
+    name: "[Advanced] Device name shown in Zalo"
+    description: "Empty = default name."
+  udp_port:
+    name: "[Advanced] UDP port for calls"
+    description: "0 = automatic (recommended)."
   p2p:
-    name: "Cuộc gọi P2P"
-    description: "auto / 1 bật / 0 tắt."
+    name: "[Advanced] Direct (P2P) calls"
+    description: "auto = decide automatically (default); 1 = always try; 0 = off."
   p2p_hosts:
-    name: "Địa chỉ P2P bổ sung"
+    name: "[Advanced] Extra P2P addresses"
+    description: "Public IPs/hostnames for direct calls; leave empty if unsure."
 network:
   8080/tcp: "Web UI / API port (LAN)"
