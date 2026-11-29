@@ -1,3 +1,6 @@
+## 0.2.12
+- Tự động nâng cho bằng image mới nhất đã phát hành (v0.2.12).
+
 ## 0.2.11
 - Tự động nâng cho bằng image mới nhất đã phát hành (v0.2.11).
 
