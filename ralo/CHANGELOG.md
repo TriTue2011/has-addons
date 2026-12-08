@@ -1,3 +1,6 @@
+## 0.2.51
+- Tự động nâng cho bằng image mới nhất đã phát hành (v0.2.51).
+
 ## 0.2.49
 - Tự động nâng cho bằng image mới nhất đã phát hành (v0.2.49).
 
